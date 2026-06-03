@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>行政書士業務統合システム</title>
+
+<style>
+body {
+    font-size: 16px;
+    margin: 0;
+    padding: 10px;
+    background: #f7f7f7;
+}
+
+h1 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+form {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+input {
+    font-size: 16px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    font-size: 16px;
+    padding: 12px;
+    width: 100%;
+    margin-top: 10px;
+    font-weight: bold;
+    background: #2c7be5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>行政書士業務統合システム</h1>
+
+<form method="post" action="/oss" onsubmit="return validateForm()">
+
+<div style="max-width:520px; line-height:1.8;">
+
+    <label>氏名（必須）</label><br>
+    <input type="text" name="name" style="width:100%;"><br><br>
+
+    <label>郵便番号（自動入力）</label><br>
+    <input type="text" name="zip" id="zip" onblur="fetchAddress()" style="width:100%;"><br><br>
+
+    <label>住所</label><br>
+    <input type="text" name="address" style="width:100%;"><br><br>
+
+    <label>建物名・部屋番号</label><br>
+    <input type="text" name="address2" style="width:100%;"><br><br>
+
+    <label>電話番号（ハイフン不要）</label><br>
+    <input type="text" name="phone" style="width:100%;"><br><br>
+
+    <label>メール</label><br>
+    <input type="text" name="mail" style="width:100%;"><br><br>
+
+    <label>手続</label><br>
+    <input type="text" name="procedure" style="width:100%;"><br><br>
+
+    <hr>
+
+    <label>車種</label><br>
+    <input type="text" name="car_type" style="width:100%;"><br><br>
+
+    <label>車台番号</label><br>
+    <input type="text" name="vin" style="width:100%;"><br><br>
+
+    <label>ナンバー</label><br>
+    <input type="text" name="car_no" style="width:100%;"><br><br>
+
+    <button type="submit" style="width:100%; padding:12px; font-size:16px;">
+        サーバー送信
+    </button>
+
+</div>
+
+</form>
+
+<script>
+function validateForm() {
+    let errors = [];
+
+    function get(name) {
+        return document.querySelector('[name="' + name + '"]').value.trim();
+    }
+
+    let name = get("name");
+    let zip = get("zip");
+    let address = get("address");
+    let phone = get("phone");
+    let mail = get("mail");
+    let procedure = get("procedure");
+
+    let mailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    document.querySelectorAll("input").forEach(i => {
+        i.style.border = "";
+    });
+
+    function mark(name) {
+        let el = document.querySelector('[name="' + name + '"]');
+        el.style.border = "2px solid red";
+    }
+
+    if (name === "") { errors.push("氏名は必須です"); mark("name"); }
+    if (zip === "") { errors.push("郵便番号は必須です"); mark("zip"); }
+    if (address === "") { errors.push("住所は必須です"); mark("address"); }
+    if (phone === "") { errors.push("電話番号は必須です"); mark("phone"); }
+    if (mail === "") { errors.push("メールは必須です"); mark("mail"); }
+    if (procedure === "") { errors.push("手続は必須です"); mark("procedure"); }
+
+    if (mail !== "" && !mailPattern.test(mail)) {
+        errors.push("メール形式が正しくありません");
+        mark("mail");
+    }
+
+    if (errors.length > 0) {
+        alert("入力エラー:\n\n" + errors.join("\n"));
+        return false;
+    }
+
+    return true;
+}
+
+
+// ★ 郵便番号 → 住所自動入力（統合）
+function fetchAddress() {
+    const zip = document.getElementById("zip").value.replace("-", "");
+
+    if (zip.length !== 7) return;
+
+    fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode=" + zip)
+        .then(res => res.json())
+        .then(data => {
+            if (data.results) {
+                const addr = data.results[0];
+                document.querySelector('[name="address"]').value =
+                    addr.address1 + addr.address2 + addr.address3;
+            }
+        })
+        .catch(err => {
+            console.log("住所取得失敗", err);
+        });
+}
+</script>
+
+</body>
+</html>

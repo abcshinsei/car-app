@@ -314,7 +314,7 @@ def list_page():
 @app.route("/ui")
 # @login_required
 def ui():
-    return render_template("ui.html")
+    return render_template("login.html")
 
 
 # ---------- デバッグ ----------

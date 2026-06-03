@@ -1,0 +1,105 @@
+■ 修正後（正解形）
+{% extends "base.html" %}
+
+{% block title %}登録履歴一覧{% endblock %}
+
+{% block content %}
+
+<h1>登録履歴一覧（{{ data|length }} 件）</h1>
+
+<div class="search-box" style="margin-bottom: 15px;">
+    <form method="get" action="/list" style="display:flex; gap:8px; align-items:center;">
+
+        <input type="text"
+               name="q"
+               placeholder="氏名・住所・電話・メール・受付番号で検索"
+               style="padding:6px; width:300px;">
+
+        <button type="submit" class="btn btn-pdf">検索</button>
+
+        <a href="/list" class="btn btn-delete">リセット</a>
+
+    </form>
+</div>
+
+<div class="top-actions">
+    <a class="new-btn" href="/ui">＋ 新規登録</a>
+    <a class="new-btn" href="/export_csv">CSV出力</a>
+</div>
+
+<table>
+    <tr>
+        <th>No</th>
+        <th>受付番号</th>
+        <th>氏名</th>
+        <th>ふりがな</th>
+        <th>郵便番号</th>
+        <th>住所</th>
+        <th>電話</th>
+        <th>メール</th>
+        <th>手続</th>
+        <th>判定</th>
+        <th>操作</th>
+    </tr>
+
+    {% if data|length == 0 %}
+
+    <tr>
+        <td colspan="11"style="text-align:center; padding:40px; color:#777;">
+            該当するデータが見つかりませんでした<br>
+            <small>検索条件を変更してください</small>
+        </td>
+    </tr>
+    {% else %}
+
+    {% for item in data %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ item.case_no }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.kana or "" }}</td>
+        <td>{{ item.zip }}</td>
+        <td>{{ item.address }}</td>
+        <td>{{ item.phone }}</td>
+        <td>{{ item.mail }}</td>
+        <td>{{ item.procedure }}</td>
+        
+<td>
+    {% if item.case_type|default("") == "A" %}
+        <span style="color:green; font-weight:bold;">A（標準）</span>
+    {% elif item.case_type == "B" %}
+        <span style="color:orange; font-weight:bold;">B（要確認）</span>
+    {% else %}
+        <span style="color:red; font-weight:bold;">C（高難度）</span>
+    {% endif %}
+</td>
+
+<td>{{ item.case_reason | default("—") }}</td>
+
+<td style="white-space: nowrap;">
+    <a href="/edit/{{ item.case_no }}" class="btn btn-edit">編集</a>
+
+    <a href="/pdf/{{ item.case_no }}" class="btn btn-pdf">PDF</a>
+
+    <a href="/delete/{{ item.case_no }}"
+       class="btn btn-delete"
+       onclick="return confirm('削除しますか？');">
+       削除
+    </a>
+</td>
+
+    </tr>
+    {% endfor %}
+
+    {% endif %}
+</table>
+
+{% endblock %}
+
+
+
+
+
+
+
+

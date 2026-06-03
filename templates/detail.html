@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>詳細画面</title>
+</head>
+<body style="font-family: sans-serif; padding:30px;">
+
+<h2>行政書士業務詳細</h2>
+
+<table border="1" cellpadding="10">
+<tr><th>受付番号</th><td>{{ item.case_no }}</td></tr>
+<tr><th>氏名</th><td>{{ item.name }}</td></tr>
+<tr><th>郵便番号</th><td>{{ item.zip }}</td></tr>
+<tr><th>住所</th><td>{{ item.address }}</td></tr>
+<tr><th>電話</th><td>{{ item.phone }}</td></tr>
+<tr><th>メール</th><td>{{ item.mail }}</td></tr>
+<tr><th>手続</th><td>{{ item.procedure }}</td></tr>
+</table>
+
+<br>
+
+<a href="/list">← 一覧へ戻る</a>
+
+</body>
+</html>

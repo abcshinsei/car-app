@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}自動車登録アプリ{% endblock %}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+        }
+
+        header {
+            background: #2c7be5;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .btn-pdf {
+            background-color: #2196F3;
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+        }
+
+        /* ===== 全体UI統一（追加）===== */
+
+    .btn {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        text-decoration: none;
+        color: white;
+        transition: 0.2s;
+    }
+
+    .btn-edit {
+        background-color: #28a745;
+    }
+
+    .btn-pdf {
+        background-color: #007bff;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+    }
+
+    h1, h2 {
+        color: #333;
+    }
+
+    table {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th {
+        background-color: #f1f3f5;
+    }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🚗 自動車登録アプリ
+</header>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

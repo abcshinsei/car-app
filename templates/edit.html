@@ -1,0 +1,46 @@
+#<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>編集画面</title>
+</head>
+
+<body style="font-family:sans-serif; padding:30px;">
+
+<h2>登録情報編集</h2>
+
+<form method="post" action="/update/{{ case_no }}">
+
+    <p>受付番号</p>
+    <input type="text" name="case_no" value="{{ item.case_no }}">
+
+    <p>氏名</p>
+    <input type="text" name="name" value="{{ item.name }}">
+
+    <p>郵便番号</p>
+    <input type="text" name="zip" value="{{ item.zip }}">
+
+    <p>住所</p>
+    <input type="text" name="address" value="{{ item.address }}">
+
+    <p>電話</p>
+    <input type="text" name="phone" value="{{ item.phone }}">
+
+    <p>メール</p>
+    <input type="text" name="mail" value="{{ item.mail }}">
+
+    <p>手続</p>
+    <input type="text" name="procedure" value="{{ item.procedure }}">
+
+    <br><br>
+
+    <button type="submit">更新する</button>
+
+</form>
+
+<br>
+
+<a href="/list">← 一覧へ戻る</a>
+
+</body>
+</html>

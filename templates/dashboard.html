@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}ダッシュボード{% endblock %}
+
+{% block content %}
+
+<h1>ダッシュボード</h1>
+   <p style="margin-bottom:20px;">
+    現在の登録件数：<b>{{ total }}</b> 件
+    </p>
+
+    <div style="display:flex; gap:15px; flex-wrap:wrap;">
+
+    <div style="background:#fff; padding:20px; border-radius:10px; width:200px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+        <h3>一覧</h3>
+        <p>登録データ確認</p>
+        <a href="/list" class="btn btn-pdf">開く</a>
+    </div>
+
+    <div style="background:#fff; padding:20px; border-radius:10px; width:200px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+        <h3>新規登録</h3>
+        <p>データ入力</p>
+        <a href="/ui" class="btn btn-edit">開く</a>
+    </div>
+
+    <div style="background:#fff; padding:20px; border-radius:10px; width:200px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+        <h3>CSV出力</h3>
+        <p>Excel用データ</p>
+        <a href="/export_csv" class="btn btn-pdf">出力</a>
+    </div>
+
+    <div style="background:#fff; padding:20px; border-radius:10px; width:200px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+        <h3>最新件数</h3>
+        <p>{{ total }} 件登録済み</p>
+        <span class="btn btn-delete">情報</span>
+    </div>
+
+</div>
+
+{% endblock %}
